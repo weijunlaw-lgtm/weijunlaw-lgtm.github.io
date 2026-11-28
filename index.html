@@ -1,535 +1,160 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Law Wei Jun — Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #080a0f;
-      --blue-glow: #1842c4;
-      --paper: #efede8;
-      --paper-ink: #0b0d12;
-      --text: #f3f5f8;
-      --muted: #9aa4b5;
-      --line: rgba(255, 255, 255, 0.28);
-      --accent: #4f7cff;
-      --card: rgba(255, 255, 255, 0.04);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.55;
-      min-height: 100vh;
-      overflow-x: hidden;
-      position: relative;
-    }
-
-    /* Cobalt blue editorial glow + subtle grain */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background:
-        radial-gradient(circle at 20% 8%, rgba(24, 66, 196, 0.65) 0%, transparent 45%),
-        radial-gradient(circle at 85% 15%, rgba(30, 80, 220, 0.45) 0%, transparent 40%),
-        radial-gradient(circle at 80% 85%, rgba(24, 66, 196, 0.25) 0%, transparent 45%);
-      pointer-events: none;
-      z-index: -2;
-    }
-
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      opacity: 0.055;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: -1;
-    }
-
-    .container {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 2.2rem 1.5rem 4rem;
-    }
-
-    /* Top hairline bar */
-    .top-bar {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.78rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--text);
-      margin-bottom: 1.4rem;
-    }
-
-    .top-bar .rule {
-      flex: 1;
-      height: 1px;
-      background: var(--line);
-    }
-
-    /* Hero display title */
-    .hero-title-wrap {
-      position: relative;
-      text-align: center;
-      margin: 0.2rem 0 0.6rem;
-    }
-
-    .hero-title {
-      font-family: "Anton", Impact, "Arial Narrow", sans-serif;
-      font-size: clamp(4.5rem, 18vw, 11.5rem);
-      line-height: 0.88;
-      letter-spacing: 0.01em;
-      text-transform: uppercase;
-      color: #ffffff;
-      user-select: none;
-    }
-
-    /* Subtle equity-curve SVG slicing across the hero */
-    .equity-overlay {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      display: flex;
-      align-items: center;
-    }
-
-    .equity-overlay svg {
-      width: 100%;
-      height: 65%;
-      filter: drop-shadow(0 0 12px rgba(79, 124, 255, 0.75));
-    }
-
-    /* Bottom hero hairline */
-    .hero-subbar {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.8rem;
-      letter-spacing: 0.14em;
-      color: var(--muted);
-      margin-top: 0.9rem;
-      margin-bottom: 2.2rem;
-    }
-
-    .hero-subbar .monogram {
-      font-family: "Anton", sans-serif;
-      font-size: 1.35rem;
-      color: #ffffff;
-      letter-spacing: 0.04em;
-    }
-
-    .hero-subbar .rule {
-      flex: 1;
-      height: 1px;
-      background: var(--line);
-    }
-
-    /* Torn-paper off-white banner */
-    .paper-strip {
-      background: var(--paper);
-      color: var(--paper-ink);
-      margin: 0 -1.5rem 2.5rem;
-      padding: 0.75rem 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: relative;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-      transform: rotate(-0.4deg);
-    }
-
-    .paper-strip .tag {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: #4b5563;
-    }
-
-    .paper-strip .banner-title {
-      font-family: "Anton", sans-serif;
-      font-size: 2rem;
-      letter-spacing: 0.04em;
-      text-transform: lowercase;
-    }
-
-    /* Profile header + metadata grid */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 220px 1fr;
-      gap: 2rem;
-      margin-bottom: 3rem;
-      align-items: start;
-    }
-
-    .id-badge {
-      background: linear-gradient(155deg, rgba(24, 66, 196, 0.35), rgba(255, 255, 255, 0.03));
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 12px;
-      padding: 1.5rem 1.25rem;
-      position: relative;
-    }
-
-    .id-badge .sticker {
-      display: inline-block;
-      background: var(--accent);
-      color: #fff;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 0.25rem 0.6rem;
-      border-radius: 4px;
-      letter-spacing: 0.08em;
-      margin-bottom: 1rem;
-      transform: rotate(-2deg);
-    }
-
-    .id-badge .initials {
-      font-family: "Anton", sans-serif;
-      font-size: 4rem;
-      line-height: 1;
-      letter-spacing: 0.02em;
-      color: #fff;
-      margin-bottom: 0.5rem;
-    }
-
-    .id-badge .caption {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-
-    .about-main h1 {
-      font-family: "Anton", sans-serif;
-      font-size: 2.8rem;
-      line-height: 1;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
-      margin-bottom: 0.3rem;
-    }
-
-    .about-main .role {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.88rem;
-      color: var(--accent);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 1.25rem;
-    }
-
-    .meta-row {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1rem;
-      padding: 1rem 0;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      margin-bottom: 1.25rem;
-    }
-
-    .meta-item .label {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--muted);
-      margin-bottom: 0.2rem;
-    }
-
-    .meta-item .value {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: #fff;
-    }
-
-    .bio {
-      color: #d0d7e2;
-      font-size: 0.96rem;
-    }
-
-    /* 3-column Focus / Learning section */
-    .section-label {
-      font-family: "Anton", sans-serif;
-      font-size: 1.35rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: 1.1rem;
-      color: #fff;
-    }
-
-    .three-col {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.5rem;
-      margin-bottom: 3rem;
-      padding-bottom: 2.5rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-    }
-
-    .col-item h3 {
-      font-size: 0.95rem;
-      font-weight: 700;
-      margin-bottom: 0.45rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .col-item h3::before {
-      content: "";
-      display: inline-block;
-      width: 7px;
-      height: 7px;
-      background: var(--accent);
-      flex-shrink: 0;
-    }
-
-    .col-item .sub {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.75rem;
-      color: var(--muted);
-      margin-bottom: 0.6rem;
-    }
-
-    .col-item p {
-      font-size: 0.88rem;
-      color: #c5cdd9;
-    }
-
-    /* Bottom Contact + Skills row */
-    .bottom-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.4fr;
-      gap: 2rem;
-      margin-bottom: 2.5rem;
-    }
-
-    .contact-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-    }
-
-    .contact-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.65rem;
-      color: var(--text);
-      text-decoration: none;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.85rem;
-      padding: 0.55rem 0.85rem;
-      background: var(--card);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 6px;
-      transition: border-color 0.2s ease, transform 0.2s ease;
-      width: fit-content;
-    }
-
-    .contact-link:hover {
-      border-color: var(--accent);
-      transform: translateX(3px);
-    }
-
-    .skill-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-    }
-
-    .badge {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 0.55rem 0.9rem;
-      background: var(--card);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 6px;
-      color: #fff;
-    }
-
-    .badge.highlight {
-      border-color: var(--accent);
-      background: rgba(79, 124, 255, 0.15);
-    }
-
-    /* Buddy notes area (for workshop PR) */
-    .notes-area {
-      margin-top: 2rem;
-      padding-top: 1.5rem;
-      border-top: 1px dashed rgba(255, 255, 255, 0.2);
-    }
-
-    .notes-area section {
-      margin-top: 0.9rem;
-      padding: 1rem 1.2rem;
-      background: var(--card);
-      border-left: 3px solid var(--accent);
-      border-radius: 0 8px 8px 0;
-    }
-
-    .notes-area section h2 {
-      font-size: 0.95rem;
-      margin-bottom: 0.3rem;
-      color: #fff;
-    }
-
-    .notes-area section p {
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    @media (max-width: 720px) {
-      .about-grid,
-      .three-col,
-      .bottom-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .meta-row {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .paper-strip {
-        margin: 0 -1.5rem 2rem;
-        padding: 0.65rem 1.5rem;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Law Wei Jun</title>
+<meta name="description" content="Financial Mathematics student at UTAR exploring Quantitative Finance, systematic trading, backtesting, and programming.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0b0c'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' fill='%2358a6ff'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script>
+(function () {
+  var t;
+  try { t = localStorage.getItem('theme'); } catch (e) {}
+  if (t !== 'light' && t !== 'dark') {
+    t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  }
+  document.documentElement.dataset.theme = t;
+  document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#0b0b0c' : '#f6f6f7';
+})();
+</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
+<link href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.js" defer></script>
+<script src="app.js" defer></script>
 </head>
 <body>
-  <div class="container">
-    <div class="top-bar">
-      <span>WEIJUN</span>
-      <div class="rule"></div>
-      <span>QUANTITATIVE FINANCE</span>
-    </div>
 
-    <div class="hero-title-wrap">
-      <div class="hero-title">PORTFOLIO</div>
-      <div class="equity-overlay" aria-hidden="true">
-        <svg viewBox="0 0 800 180" fill="none" preserveAspectRatio="none">
-          <path
-            d="M0 140 L70 125 L130 132 L210 95 L285 110 L360 72 L430 84 L520 48 L595 60 L690 22 L800 12"
-            stroke="#58a6ff"
-            stroke-width="3"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            opacity="0.85"
-          />
-        </svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="bar__brand" href="#top">Law Wei Jun</a>
+  <nav class="bar__nav" aria-label="Sections">
+    <a href="#quant">Backtest</a>
+    <a href="#track">Journey</a>
+    <a href="#focus">Focus</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="bar__theme" id="theme" type="button" aria-label="Dark theme" aria-pressed="true">
+    <svg class="ico ico--moon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M6.4 1.6a6.5 6.5 0 1 0 8 8A5.5 5.5 0 0 1 6.4 1.6z"/></svg>
+    <svg class="ico ico--sun" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="currentColor"/><path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3"/></svg>
+  </button>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top" aria-labelledby="name">
+    <div class="hero__map" id="map"></div>
+    <div class="hero__panel" id="hero-panel">
+      <p class="eyebrow">Financial Mathematics (UTAR) · Quantitative Finance</p>
+      <h1 id="name">Law Wei Jun</h1>
+      <p class="hero__lede">Financial Mathematics undergraduate at UTAR exploring Quantitative Finance. I'm learning how probability, systematic trading, and clean code turn market hypotheses into testable strategies.</p>
+      <ul class="links" role="list">
+        <li><a href="https://github.com/weijunlaw-lgtm" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="#quant">See backtest demo</a></li>
+        <li><a href="#notes">Buddy notes</a></li>
+      </ul>
+      <p class="hero__caption">Three pins across Malaysia. Each pin links to a chapter below.</p>
+    </div>
+    <button class="hero__explore" id="explore" type="button" hidden>Explore map</button>
+  </section>
+
+  <section class="sec" id="quant" aria-labelledby="quant-h">
+    <div class="wrap grid">
+      <div class="col reveal">
+        <p class="eyebrow">Now · Quant Lab · 2026–</p>
+        <h2 id="quant-h">From math to backtest</h2>
+        <p>Studying Financial Mathematics gives me the stochastic calculus, probability, and linear algebra behind pricing and risk. The real test is turning those ideas into rules a computer can evaluate cleanly.</p>
+        <p><b>Strategy Lab</b> — my learning sandbox for testing momentum, mean-reversion, and position sizing rules against historical data without fooling myself with overfitting.</p>
       </div>
-    </div>
-
-    <div class="hero-subbar">
-      <span class="monogram">WJ</span>
-      <div class="rule"></div>
-      <span>UTAR &middot; FINTECH &amp; MATH</span>
-    </div>
-
-    <div class="paper-strip">
-      <span class="tag">LAW_WEIJUN.HTML</span>
-      <span class="banner-title">about me</span>
-    </div>
-
-    <div class="about-grid">
-      <div class="id-badge">
-        <span class="sticker">QUANT.DEV</span>
-        <div class="initials">LWJ</div>
-        <div class="caption">Financial Mathematics<br />UTAR &middot; Malaysia</div>
-      </div>
-
-      <div class="about-main">
-        <h1>Law Wei Jun</h1>
-        <div class="role">Financial Mathematics Student &middot; UTAR</div>
-
-        <div class="meta-row">
-          <div class="meta-item">
-            <div class="label">Focus</div>
-            <div class="value">Quant Finance</div>
+      <div class="col col--chat reveal">
+        <div class="chat" id="chat">
+          <div class="chat__head">
+            <span class="chat__avatar" aria-hidden="true">Q</span>
+            <span class="chat__who"><b>QuantRunner</b><span>Backtest &amp; Research Log</span></span>
+            <span class="chat__online">Ready</span>
           </div>
-          <div class="meta-item">
-            <div class="label">University</div>
-            <div class="value">UTAR</div>
-          </div>
-          <div class="meta-item">
-            <div class="label">Status</div>
-            <div class="value">Learning &amp; Building</div>
+          <div class="thread" id="thread" role="log" aria-live="off" aria-label="Backtest research demo"></div>
+          <div class="chat__bar">
+            <input class="chat__input" type="text" placeholder="Run hypothesis or check drawdown…" aria-label="Run hypothesis or check drawdown" readonly aria-disabled="true" tabindex="-1">
+            <button class="chat__ask" type="button" aria-disabled="true" tabindex="-1">Run</button>
+            <span class="sr">This demo is scripted; the input box and Run button are decorative.</span>
           </div>
         </div>
-
-        <p class="bio">
-          Hi, I'm Wei Jun — a Financial Mathematics student at UTAR passionate about
-          Quantitative Finance. I'm exploring how math, statistics, and code come together
-          to build and test systematic trading ideas.
-        </p>
+        <p class="muted small">Scripted simulation of my research workflow.</p>
+        <button class="btn btn--replay" id="replay" type="button" hidden>Replay</button>
       </div>
     </div>
+  </section>
 
-    <div class="section-label">Currently Learning</div>
-    <div class="three-col">
-      <div class="col-item">
-        <h3>Trading</h3>
-        <div class="sub">MARKETS &amp; EXECUTION</div>
-        <p>Studying market structure, risk management, and how systematic strategies behave across different regimes.</p>
+  <section class="sec" id="track" aria-labelledby="track-h">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">The journey · UTAR → Quant</p>
+        <h2 id="track-h">Building the toolkit step by step</h2>
       </div>
-      <div class="col-item">
-        <h3>Backtesting</h3>
-        <div class="sub">DATA &amp; VALIDATION</div>
-        <p>Testing trading hypotheses against historical data while watching out for overfitting and slippage.</p>
+      <div class="prose reveal">
+        <p>Every concept I learn starts with a question: does it actually hold up in data?</p>
+        <p><b>UTAR · Financial Mathematics</b> <span class="muted small"><a href="#top" data-pin="0">on the map</a></span> — Grounding myself in probability theory, statistics, stochastic processes, and financial modeling.</p>
+        <p><b>Systematic Trading &amp; Backtesting</b> <span class="muted small"><a href="#top" data-pin="1">on the map</a></span> — Translating market intuition into clear entry/exit rules, measuring risk-adjusted returns, and accounting for transaction costs and drawdown.</p>
+        <p><b>Programming &amp; Open Source</b> <span class="muted small">2026– · <a href="#top" data-pin="2">on the map</a></span> — Writing code, automating research pipelines, and shipping projects publicly on GitHub.</p>
       </div>
-      <div class="col-item">
-        <h3>Programming</h3>
-        <div class="sub">CODE &amp; AUTOMATION</div>
-        <p>Writing clean scripts and tools to analyze financial data, run simulations, and automate workflows.</p>
-      </div>
+      <ul class="stats reveal" role="list">
+        <li class="stat"><span class="stat__n">Trading</span><span class="stat__l">Market structure, execution &amp; risk discipline</span></li>
+        <li class="stat"><span class="stat__n">Backtest</span><span class="stat__l">Hypothesis testing &amp; out-of-sample validation</span></li>
+        <li class="stat"><span class="stat__n">Code</span><span class="stat__l">Automation, data pipelines &amp; quantitative tools</span></li>
+      </ul>
     </div>
+  </section>
 
-    <div class="bottom-grid">
-      <div>
-        <div class="section-label">Contact</div>
-        <div class="contact-list">
-          <a class="contact-link" href="https://github.com/weijunlaw-lgtm" target="_blank" rel="noopener">
-            GitHub &rarr; @weijunlaw-lgtm
-          </a>
+  <section class="sec" id="focus" aria-labelledby="focus-h">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">Core Focus</p>
+        <h2 id="focus-h">What I'm currently learning</h2>
+      </div>
+      <ul class="cards reveal" role="list">
+        <li class="card"><b>Trading</b> — Understanding market regimes, volatility, order execution, and strict risk-reward management.</li>
+        <li class="card"><b>Backtesting</b> — Testing strategies over historical datasets while guarding against look-ahead bias and overfitting.</li>
+        <li class="card"><b>Programming</b> — Building clean scripts and analytical tools to process market data and visualize equity curves.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="sec sec--split">
+    <div class="wrap grid grid--tight">
+      <section class="half reveal" id="notes" aria-labelledby="notes-h">
+        <p class="eyebrow">Guestbook · Pull Requests</p>
+        <h2 id="notes-h">Buddy Notes</h2>
+        <p class="muted">Notes left by workshop buddies via GitHub Pull Requests.</p>
+        <div class="notes-list">
+          <!-- Workshop buddies: paste your <section> note below! -->
         </div>
-      </div>
-
-      <div>
-        <div class="section-label">Core Stack / Interests</div>
-        <div class="skill-badges">
-          <span class="badge highlight">Quant Finance</span>
-          <span class="badge">Trading</span>
-          <span class="badge">Backtesting</span>
-          <span class="badge">Programming</span>
-          <span class="badge">Financial Math</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="notes-area">
-      <div class="section-label">Buddy Notes</div>
-      <!-- Workshop buddies can add their <section> note below! -->
+      </section>
+      <section class="half reveal" aria-labelledby="stack-h">
+        <p class="eyebrow">Exploring</p>
+        <h2 id="stack-h">Interests &amp; Toolkit</h2>
+        <p class="muted">Quantitative Finance · Financial Mathematics · Systematic Trading · Backtesting · Risk Modeling · Programming · Git &amp; GitHub</p>
+      </section>
     </div>
   </div>
+
+</main>
+
+<footer class="foot" id="contact">
+  <div class="wrap foot__row">
+    <ul class="links" role="list">
+      <li><a href="https://github.com/weijunlaw-lgtm" target="_blank" rel="noopener">GitHub (@weijunlaw-lgtm)</a></li>
+      <li><a href="https://weijunlaw-lgtm.github.io">weijunlaw-lgtm.github.io</a></li>
+    </ul>
+    <p class="muted small">© 2026 Law Wei Jun</p>
+  </div>
+</footer>
+
 </body>
 </html>
