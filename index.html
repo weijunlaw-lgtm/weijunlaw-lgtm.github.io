@@ -3,29 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Law Wei Jun</title>
+<title>Law Wei Jun — Portfolio</title>
 <meta name="description" content="Financial Mathematics student at UTAR exploring Quantitative Finance, systematic trading, backtesting, and programming.">
-<meta name="theme-color" content="#0b0b0c">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0b0c'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' fill='%2358a6ff'%3EW%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#080a0f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23080a0f'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Impact,sans-serif' font-size='18' fill='%234f7cff'%3EW%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <script>
 (function () {
   var t;
   try { t = localStorage.getItem('theme'); } catch (e) {}
-  if (t !== 'light' && t !== 'dark') {
-    t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-  }
+  if (t !== 'light' && t !== 'dark') t = 'dark';
   document.documentElement.dataset.theme = t;
-  document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#0b0b0c' : '#f6f6f7';
+  document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#080a0f' : '#efede8';
 })();
 </script>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
-<link href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.css" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.js" defer></script>
 <script src="app.js" defer></script>
 </head>
 <body>
@@ -33,12 +27,13 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="bar">
-  <a class="bar__brand" href="#top">Law Wei Jun</a>
+  <a class="bar__brand" href="#top">WJ // PORTFOLIO</a>
   <nav class="bar__nav" aria-label="Sections">
-    <a href="#quant">Backtest</a>
+    <a href="#about">About</a>
+    <a href="#quant">Quant Lab</a>
     <a href="#track">Journey</a>
     <a href="#focus">Focus</a>
-    <a href="#contact">Contact</a>
+    <a href="#notes">Notes</a>
   </nav>
   <button class="bar__theme" id="theme" type="button" aria-label="Dark theme" aria-pressed="true">
     <svg class="ico ico--moon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M6.4 1.6a6.5 6.5 0 1 0 8 8A5.5 5.5 0 0 1 6.4 1.6z"/></svg>
@@ -48,30 +43,93 @@
 
 <main id="main">
 
-  <section class="hero" id="top" aria-labelledby="name">
-    <div class="hero__map" id="map"></div>
-    <div class="hero__panel" id="hero-panel">
-      <p class="eyebrow">Financial Mathematics (UTAR) · Quantitative Finance</p>
-      <h1 id="name">Law Wei Jun</h1>
-      <p class="hero__lede">Financial Mathematics undergraduate at UTAR exploring Quantitative Finance. I'm learning how probability, systematic trading, and clean code turn market hypotheses into testable strategies.</p>
-      <ul class="links" role="list">
-        <li><a href="https://github.com/weijunlaw-lgtm" target="_blank" rel="noopener">GitHub</a></li>
-        <li><a href="#quant">See backtest demo</a></li>
-        <li><a href="#notes">Buddy notes</a></li>
-      </ul>
-      <p class="hero__caption">Three pins across Malaysia. Each pin links to a chapter below.</p>
+  <!-- Poster Hero -->
+  <section class="hero" id="top" aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="top-bar">
+        <span>WEIJUN</span>
+        <div class="rule"></div>
+        <span>QUANTITATIVE FINANCE</span>
+      </div>
+
+      <div class="hero-title-wrap">
+        <h1 class="hero-title" id="hero-h">PORTFOLIO</h1>
+        <div class="equity-overlay" aria-hidden="true">
+          <svg viewBox="0 0 800 180" fill="none" preserveAspectRatio="none">
+            <path
+              d="M0 140 L70 125 L130 132 L210 95 L285 110 L360 72 L430 84 L520 48 L595 60 L690 22 L800 12"
+              stroke="currentColor"
+              stroke-width="3.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              opacity="0.88"
+            />
+          </svg>
+        </div>
+      </div>
+
+      <div class="hero-subbar">
+        <span class="monogram">WJ</span>
+        <div class="rule"></div>
+        <span>UTAR &middot; FINTECH &amp; MATH</span>
+      </div>
     </div>
-    <button class="hero__explore" id="explore" type="button" hidden>Explore map</button>
+
+    <div class="paper-strip">
+      <div class="wrap paper-strip__inner">
+        <span class="tag">LAW_WEIJUN.HTML</span>
+        <span class="banner-title">about me</span>
+      </div>
+    </div>
   </section>
 
+  <!-- About Section -->
+  <section class="sec sec--tight-top" id="about" aria-labelledby="about-h">
+    <div class="wrap about-grid reveal">
+      <div class="id-badge">
+        <span class="sticker">QUANT.DEV</span>
+        <div class="initials">LWJ</div>
+        <div class="caption">Financial Mathematics<br>UTAR &middot; Malaysia</div>
+      </div>
+
+      <div class="about-main">
+        <h2 class="display-name" id="about-h">Law Wei Jun</h2>
+        <div class="role">Financial Mathematics Student &middot; UTAR</div>
+
+        <div class="meta-row">
+          <div class="meta-item">
+            <div class="label">Focus</div>
+            <div class="value">Quant Finance</div>
+          </div>
+          <div class="meta-item">
+            <div class="label">University</div>
+            <div class="value">UTAR</div>
+          </div>
+          <div class="meta-item">
+            <div class="label">Status</div>
+            <div class="value">Learning &amp; Building</div>
+          </div>
+        </div>
+
+        <p class="bio">
+          Hi, I'm Wei Jun — a Financial Mathematics student at UTAR passionate about
+          Quantitative Finance. I'm exploring how math, probability, and clean code
+          come together to build and test systematic trading ideas.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quant Lab (Speaker's 2-col interactive demo architecture) -->
   <section class="sec" id="quant" aria-labelledby="quant-h">
     <div class="wrap grid">
       <div class="col reveal">
-        <p class="eyebrow">Now · Quant Lab · 2026–</p>
-        <h2 id="quant-h">From math to backtest</h2>
-        <p>Studying Financial Mathematics gives me the stochastic calculus, probability, and linear algebra behind pricing and risk. The real test is turning those ideas into rules a computer can evaluate cleanly.</p>
-        <p><b>Strategy Lab</b> — my learning sandbox for testing momentum, mean-reversion, and position sizing rules against historical data without fooling myself with overfitting.</p>
+        <p class="eyebrow">Now &middot; Quant Lab &middot; 2026–</p>
+        <h2 class="sec-title" id="quant-h">From math to backtest</h2>
+        <p>Studying Financial Mathematics gives me the probability, statistics, and modeling behind risk and return. The real challenge is turning ideas into rules a computer can evaluate cleanly.</p>
+        <p><b>QuantRunner</b> — my learning sandbox for testing momentum, mean-reversion, and position sizing rules against historical data without fooling myself with overfitting.</p>
       </div>
+
       <div class="col col--chat reveal">
         <div class="chat" id="chat">
           <div class="chat__head">
@@ -92,17 +150,18 @@
     </div>
   </section>
 
+  <!-- Journey + Stat Tiles (Speaker's prose + stats architecture) -->
   <section class="sec" id="track" aria-labelledby="track-h">
     <div class="wrap">
       <div class="reveal">
-        <p class="eyebrow">The journey · UTAR → Quant</p>
-        <h2 id="track-h">Building the toolkit step by step</h2>
+        <p class="eyebrow">The Journey &middot; UTAR &rarr; Quant</p>
+        <h2 class="sec-title" id="track-h">Building the toolkit step by step</h2>
       </div>
       <div class="prose reveal">
-        <p>Every concept I learn starts with a question: does it actually hold up in data?</p>
-        <p><b>UTAR · Financial Mathematics</b> <span class="muted small"><a href="#top" data-pin="0">on the map</a></span> — Grounding myself in probability theory, statistics, stochastic processes, and financial modeling.</p>
-        <p><b>Systematic Trading &amp; Backtesting</b> <span class="muted small"><a href="#top" data-pin="1">on the map</a></span> — Translating market intuition into clear entry/exit rules, measuring risk-adjusted returns, and accounting for transaction costs and drawdown.</p>
-        <p><b>Programming &amp; Open Source</b> <span class="muted small">2026– · <a href="#top" data-pin="2">on the map</a></span> — Writing code, automating research pipelines, and shipping projects publicly on GitHub.</p>
+        <p>Every concept I learn starts with one question: does it actually hold up in data?</p>
+        <p><b>UTAR &middot; Financial Mathematics</b> — Grounding myself in probability theory, stochastic processes, statistics, and financial modeling.</p>
+        <p><b>Systematic Trading &amp; Backtesting</b> — Translating market intuition into explicit rules, measuring risk-adjusted returns, and accounting for slippage and drawdown.</p>
+        <p><b>Programming &amp; Open Source</b> — Writing clean scripts, automating research pipelines, and shipping projects publicly on GitHub.</p>
       </div>
       <ul class="stats reveal" role="list">
         <li class="stat"><span class="stat__n">Trading</span><span class="stat__l">Market structure, execution &amp; risk discipline</span></li>
@@ -112,47 +171,73 @@
     </div>
   </section>
 
+  <!-- Core Focus (Poster 3-col layout) -->
   <section class="sec" id="focus" aria-labelledby="focus-h">
     <div class="wrap">
       <div class="reveal">
         <p class="eyebrow">Core Focus</p>
-        <h2 id="focus-h">What I'm currently learning</h2>
+        <h2 class="sec-title" id="focus-h">Currently Learning</h2>
       </div>
-      <ul class="cards reveal" role="list">
-        <li class="card"><b>Trading</b> — Understanding market regimes, volatility, order execution, and strict risk-reward management.</li>
-        <li class="card"><b>Backtesting</b> — Testing strategies over historical datasets while guarding against look-ahead bias and overfitting.</li>
-        <li class="card"><b>Programming</b> — Building clean scripts and analytical tools to process market data and visualize equity curves.</li>
-      </ul>
+      <div class="three-col reveal">
+        <div class="col-item">
+          <h3>Trading</h3>
+          <div class="sub">MARKETS &amp; EXECUTION</div>
+          <p>Studying market structure, volatility regimes, and how systematic strategies behave across different environments.</p>
+        </div>
+        <div class="col-item">
+          <h3>Backtesting</h3>
+          <div class="sub">DATA &amp; VALIDATION</div>
+          <p>Testing trading hypotheses against historical data while guarding against look-ahead bias, slippage, and overfitting.</p>
+        </div>
+        <div class="col-item">
+          <h3>Programming</h3>
+          <div class="sub">CODE &amp; AUTOMATION</div>
+          <p>Writing clean scripts and tools to analyze financial data, run simulations, and visualize equity curves.</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <div class="sec sec--split">
+  <!-- Split Bottom Section (Speaker's split layout + Poster Contact/Skills) -->
+  <div class="sec sec--split" id="notes">
     <div class="wrap grid grid--tight">
-      <section class="half reveal" id="notes" aria-labelledby="notes-h">
-        <p class="eyebrow">Guestbook · Pull Requests</p>
-        <h2 id="notes-h">Buddy Notes</h2>
+      <section class="half reveal" aria-labelledby="notes-h">
+        <p class="eyebrow">Guestbook &middot; Pull Requests</p>
+        <h2 class="sec-title" id="notes-h">Buddy Notes</h2>
         <p class="muted">Notes left by workshop buddies via GitHub Pull Requests.</p>
         <div class="notes-list">
           <!-- Workshop buddies: paste your <section> note below! -->
         </div>
       </section>
-      <section class="half reveal" aria-labelledby="stack-h">
-        <p class="eyebrow">Exploring</p>
-        <h2 id="stack-h">Interests &amp; Toolkit</h2>
-        <p class="muted">Quantitative Finance · Financial Mathematics · Systematic Trading · Backtesting · Risk Modeling · Programming · Git &amp; GitHub</p>
+
+      <section class="half reveal" id="contact" aria-labelledby="stack-h">
+        <p class="eyebrow">Links &amp; Stack</p>
+        <h2 class="sec-title" id="stack-h">Contact &amp; Interests</h2>
+        <div class="contact-list">
+          <a class="contact-link" href="https://github.com/weijunlaw-lgtm" target="_blank" rel="noopener">
+            GitHub &rarr; @weijunlaw-lgtm
+          </a>
+        </div>
+        <div class="skill-badges">
+          <span class="badge highlight">Quant Finance</span>
+          <span class="badge">Trading</span>
+          <span class="badge">Backtesting</span>
+          <span class="badge">Programming</span>
+          <span class="badge">Financial Math</span>
+        </div>
       </section>
     </div>
   </div>
 
 </main>
 
-<footer class="foot" id="contact">
+<footer class="foot">
   <div class="wrap foot__row">
     <ul class="links" role="list">
       <li><a href="https://github.com/weijunlaw-lgtm" target="_blank" rel="noopener">GitHub (@weijunlaw-lgtm)</a></li>
       <li><a href="https://weijunlaw-lgtm.github.io">weijunlaw-lgtm.github.io</a></li>
     </ul>
-    <p class="muted small">© 2026 Law Wei Jun</p>
+    <p class="muted small">&copy; 2026 Law Wei Jun</p>
   </div>
 </footer>
 
